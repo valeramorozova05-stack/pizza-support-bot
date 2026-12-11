@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пицца-Бот | Чат поддержки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <section id="auth-section" class="card auth-card">
+            <img src="images/logo.png" alt="Логотип PizzaSupport" class="auth-logo">
+            <div class="header-logo">PizzaSupport</div>
+            <p class="subtitle">Войдите или зарегистрируйтесь, чтобы начать чат с поддержкой</p>
+
+            <form id="auth-form" class="auth-form">
+                <input type="text" id="username-input" placeholder="Логин (от 3 символов)" required minlength="3">
+                <input type="password" id="password-input" placeholder="Пароль (от 4 символов)" required minlength="4">
+                <p id="auth-error" class="error-text hidden"></p>
+                <div class="auth-buttons">
+                    <button type="submit" id="login-btn" class="btn btn-primary">Войти</button>
+                    <button type="button" id="register-btn" class="btn btn-secondary">Регистрация</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="chat-section" class="card chat-card hidden">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <img src="images/bot-avatar.png" alt="Аватар бота" class="bot-avatar-img">
+                    <div>
+                        <h1 class="bot-title">Поддержка Пиццерии</h1>
+                        <span class="bot-status">Онлайн</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" id="clear-btn" class="btn btn-outline">Очистить чат</button>
+                    <button type="button" id="logout-btn" class="btn btn-danger">Выйти</button>
+                </div>
+            </header>
+
+            <main id="chat-messages" class="chat-messages"></main>
+
+            <div id="typing-indicator" class="typing-indicator hidden">
+                Бот печатает<span>.</span><span>.</span><span>.</span>
+            </div>
+
+            <p id="chat-error" class="error-text chat-error hidden"></p>
+
+            <form id="message-form" class="chat-input-area">
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Напишите вопрос (меню, доставка, оплата, акции)..."
+                    autocomplete="off"
+                >
+                <button type="submit" id="send-btn" class="btn btn-primary">Отправить</button>
+            </form>
+        </section>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
